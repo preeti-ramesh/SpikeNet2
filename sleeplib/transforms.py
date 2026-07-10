@@ -21,15 +21,25 @@ class ECG_channel_flip():
         self.p = p
 
         # Predefine the channels
-        monopolar_channels = ['FP1','F3','C3','P3','F7','T3','T5','O1',
-                              'FZ','CZ','PZ',
-                              'FP2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
-                            'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
-                            'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
-                            'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2',
-                            'Fz-Cz', 'Cz-Pz']
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # monopolar_channels = ['FP1','F3','C3','P3','F7','T3','T5','O1',
+        #                       'FZ','CZ','PZ',
+        #                       'FP2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
+        #                     'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
+        #                     'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
+        #                     'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2',
+        #                     'Fz-Cz', 'Cz-Pz']
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+
+        #change
+        monopolar_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
+
+
 
         channels_flipped = []
         
@@ -108,15 +118,24 @@ class channel_flip():
         self.p = p
 
         # Predefine the channels
-        monopolar_channels = ['FP1','F3','C3','P3','F7','T3','T5','O1',
-                              'FZ','CZ','PZ',
-                              'FP2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
-                            'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
-                            'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
-                            'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2',
-                            'Fz-Cz', 'Cz-Pz']
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # monopolar_channels = ['FP1','F3','C3','P3','F7','T3','T5','O1',
+        #                       'FZ','CZ','PZ',
+        #                       'FP2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
+        #                     'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
+        #                     'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
+        #                     'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2',
+        #                     'Fz-Cz', 'Cz-Pz']
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+
+        #change
+        monopolar_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
+
 
         channels_flipped = []
         
@@ -184,34 +203,84 @@ class channel_flip():
             signal = signal[self.flipped_order,:]
             #print(signal.shape)
         return signal
-# write a pytorch transform to flip the monopolar signal, specific for CDAC data storage convention
-# input shape (n_channels=19,n_timepoints) = output shape
+# # write a pytorch transform to flip the monopolar signal, specific for CDAC data storage convention
+# # input shape (n_channels=19,n_timepoints) = output shape
+# class CDAC_monopolar_signal_flip():
+#     def __init__(self, p):
+#         self.p = p
+#         # original order of mono_channels   = [‘FP1’,‘F3’,‘C3’,‘P3’,‘F7’,‘T3’,‘T5’,‘O1’,
+#         #                                      ‘FZ’,‘CZ’,‘PZ’,
+#         #                                      ‘FP2’,‘F4’,‘C4’,‘P4’,‘F8’,‘T4’,‘T6’,‘O2’]
+#         # flip channels on the sides, keep the three middle ones in place
+#         self.flipped_order = np.concatenate([np.arange(11,19),np.array([8,9,10]),np.arange(0,8)])
+#     def __call__(self, signal):
+#         if np.random.random() < self.p:
+#             signal = signal[self.flipped_order,:]
+#         return signal
+
+#change
+
 class CDAC_monopolar_signal_flip():
     def __init__(self, p):
         self.p = p
-        # original order of mono_channels   = [‘FP1’,‘F3’,‘C3’,‘P3’,‘F7’,‘T3’,‘T5’,‘O1’,
-        #                                      ‘FZ’,‘CZ’,‘PZ’,
-        #                                      ‘FP2’,‘F4’,‘C4’,‘P4’,‘F8’,‘T4’,‘T6’,‘O2’]
-        # flip channels on the sides, keep the three middle ones in place
-        self.flipped_order = np.concatenate([np.arange(11,19),np.array([8,9,10]),np.arange(0,8)])
+        self.flipped_order = np.array([
+            15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26,
+            12, 13, 14,
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,
+            28, 27
+        ])
+
     def __call__(self, signal):
         if np.random.random() < self.p:
-            signal = signal[self.flipped_order,:]
+            signal = signal[self.flipped_order, :]
         return signal
 
-# write a pytorch transform to flip the monopolar signal, specific for CDAC data storage convention\
-# input shape (n_channels=18,n_timepoints) = output shape
+
+# change
+# # write a pytorch transform to flip the monopolar signal, specific for CDAC data storage convention\
+# # input shape (n_channels=18,n_timepoints) = output shape
+# class CDAC_bipolar_signal_flip():
+#     def __init__(self, p):
+#         self.p = p
+#         # original order of biploar channels := ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
+#         #                                        'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
+#         #                                        'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
+#         #                                        'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2'
+#         #                                        'Fz-Cz', 'Cz-Pz'        
+#         #                                         ]
+#         # flip first two and last two rows of channel, keep 'Fz-Cz', 'Cz-Pz' in place        
+#         self.flipped_order = np.concatenate([np.arange(4,8),np.arange(0,4),np.arange(12,16),np.arange(8,12),np.array([16,17])])
+#     def __call__(self, signal):
+#         if np.random.random() < self.p:
+#             signal = signal[self.flipped_order,:]
+#         return signal
+
 class CDAC_bipolar_signal_flip():
     def __init__(self, p):
         self.p = p
-        # original order of biploar channels := ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 
-        #                                        'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 
-        #                                        'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 
-        #                                        'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2'
-        #                                        'Fz-Cz', 'Cz-Pz'        
-        #                                         ]
-        # flip first two and last two rows of channel, keep 'Fz-Cz', 'Cz-Pz' in place        
-        self.flipped_order = np.concatenate([np.arange(4,8),np.arange(0,4),np.arange(12,16),np.arange(8,12),np.array([16,17])])
+
+        # Original order:
+        # Left lateral (0-3)
+        # Right lateral (4-7)
+        # Left parasagittal (8-13)
+        # Right parasagittal (14-19)
+        # Left anterior-central (20-23)
+        # Right anterior-central (24-27)
+        # Midline (28-29)
+
+        self.flipped_order = np.concatenate([
+            np.arange(4,8),      # Right lateral
+            np.arange(0,4),      # Left lateral
+
+            np.arange(14,20),    # Right parasagittal
+            np.arange(8,14),     # Left parasagittal
+
+            np.arange(24,28),    # Right anterior-central
+            np.arange(20,24),    # Left anterior-central
+
+            np.array([28,29])    # Midline stays fixed
+        ])
+
     def __call__(self, signal):
         if np.random.random() < self.p:
             signal = signal[self.flipped_order,:]

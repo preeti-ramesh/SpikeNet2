@@ -11,7 +11,7 @@ class Config:
     PATH_LUT_BONOBO: str = 'your_path/lut_labelled_20230628.csv' #'lut_labelled_20230628.csv'
     PATH_CONTINOUS_EEG: str = 'your_path/EEG/hm_negative_eeg/'
 
-    FQ: int = 128 # Hz
+    FQ: int = 64 # Hz
     
     
     # Preprocessing 
@@ -19,7 +19,10 @@ class Config:
     WINDOWSIZE: float = 1 # 2 seconds
     
 	# Model parameters
-    N_CHANNELS: int = 37 #19+18
+    # N_CHANNELS: int = 37 #19+18
+
+    #change
+    N_CHANNELS: int = 59 #29+30
 
     # training parameters
     BATCH_SIZE: int = 256 #test 128

@@ -8,8 +8,8 @@ from .heads import RegressionHead
 from .losses import WeightedFocalLoss
 import torch.nn.functional as F
 
-class ResNet(LightningModule):
-    def __init__(self,lr,n_channels=37,Focal_loss = False,online_hard_mine = None, **kwargs):
+class ResNet(LightningModule): # change n_channels=37 to 59, if needed revert back
+    def __init__(self,lr,n_channels=59,Focal_loss = False,online_hard_mine = None, **kwargs):
         super().__init__()
         self.lr = lr
         self.Focal_loss = Focal_loss

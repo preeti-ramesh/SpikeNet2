@@ -257,6 +257,10 @@ class SpikeDetectionDataset(torch.utils.data.Dataset):
         label = self.df.iloc[idx]['fraction_of_yes']
         #chan_score = self.df.iloc[idx]['Fp1']
         chan_columns = ['Fp1', 'F3', 'C3', 'P3', 'F7', 'T3', 'T5', 'O1', 'Fz', 'Cz', 'Pz', 'Fp2', 'F4', 'C4', 'P4', 'F8', 'T4', 'T6', 'O2']
+        
+        #change
+        chan_columns = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        
         chan_score = {chan: self.df.iloc[idx][chan] for chan in chan_columns}
         # load signal of the idx-th sample
         path_signal = os.path.join(self.path_folder,event_file+'.npy')

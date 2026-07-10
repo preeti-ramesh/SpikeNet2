@@ -3,10 +3,19 @@ import torch
 # this class is used to convert a signal from monopolar to bipolar montage, using the CDAC data convention
 #input 20 channels, 19 monopolar, 1 EKG
 #output 37 channels, all montage
+
+#change
+# input 60 channels, 29 monopolar, 1 EKG
+# output 59 channels, all montage
 class CDAC_bipolar_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
+
+        #change
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+
 
         self.bipolar_ids = np.array([[mono_channels.index(bc.split('-')[0]), mono_channels.index(bc.split('-')[1])] for bc in bipolar_channels])
 
@@ -18,8 +27,13 @@ class CDAC_bipolar_montage():
    
 class CDAC_common_average_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+
+        #change
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
 
 
         self.average_ids = [mono_channels.index(ch.split('-')[0]) for ch in channel_average]
@@ -32,9 +46,16 @@ class CDAC_common_average_montage():
 
 class ECG_combine_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']
+        
+        #change 
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
+
 
         self.bipolar_ids = np.array([[mono_channels.index(bc.split('-')[0]), mono_channels.index(bc.split('-')[1])] for bc in bipolar_channels])
 
@@ -52,11 +73,19 @@ class ECG_combine_montage():
 
 class CDAC_noECG_montage():
     def __init__(self):
-        self.mono_channels = ['Fp1', 'F3', 'C3', 'P3', 'F7', 'T3', 'T5', 'O1', 'Fz', 'Cz', 'Pz', 'Fp2', 'F4', 'C4', 'P4', 'F8', 'T4', 'T6', 'O2']
+        #self.mono_channels = ['Fp1', 'F3', 'C3', 'P3', 'F7', 'T3', 'T5', 'O1', 'Fz', 'Cz', 'Pz', 'Fp2', 'F4', 'C4', 'P4', 'F8', 'T4', 'T6', 'O2']
+
+        #change
+        self.mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
 
     def __call__(self, signal):
         # Assuming signal is of shape (channels, time), and channels are in the same order as in self.mono_channels
-        all_channels = ['Fp1', 'F3', 'C3', 'P3', 'F7', 'T3', 'T5', 'O1', 'Fz', 'Cz', 'Pz', 'Fp2', 'F4', 'C4', 'P4', 'F8', 'T4', 'T6', 'O2','ECG']
+        #all_channels = ['Fp1', 'F3', 'C3', 'P3', 'F7', 'T3', 'T5', 'O1', 'Fz', 'Cz', 'Pz', 'Fp2', 'F4', 'C4', 'P4', 'F8', 'T4', 'T6', 'O2','ECG']
+
+        #change - maybe need to add ECG
+        all_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+
+
         channel_indices = [all_channels.index(ch) for ch in self.mono_channels if ch in all_channels]
         eeg_signal = signal[channel_indices]
 
@@ -64,9 +93,14 @@ class CDAC_noECG_montage():
 
 class CDAC_combine_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+
+        #change
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
 
         self.bipolar_ids = np.array([[mono_channels.index(bc.split('-')[0]), mono_channels.index(bc.split('-')[1])] for bc in bipolar_channels])
 
@@ -85,9 +119,16 @@ class CDAC_combine_montage():
     
 class con_combine_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+
+        #change
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
+
 
         self.bipolar_ids = np.array([[mono_channels.index(bc.split('-')[0]), mono_channels.index(bc.split('-')[1])] for bc in bipolar_channels])
 
@@ -104,10 +145,17 @@ class con_combine_montage():
     
 class con_ECG_combine_montage():
     def __init__(self):
-        mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
-        bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
-        channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
+        # mono_channels    = ['Fp1','F3','C3','P3','F7','T3','T5','O1','Fz','Cz','Pz','Fp2','F4','C4','P4','F8','T4','T6','O2']
+        # bipolar_channels = ['Fp1-F7', 'F7-T3', 'T3-T5', 'T5-O1', 'Fp2-F8', 'F8-T4', 'T4-T6', 'T6-O2', 'Fp1-F3', 'F3-C3', 'C3-P3', 'P3-O1', 'Fp2-F4', 'F4-C4', 'C4-P4', 'P4-O2', 'Fz-Cz', 'Cz-Pz']#18
+        # channel_average = ['Fp1-avg','F3-avg','C3-avg','P3-avg','F7-avg','T3-avg','T5-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','C4-avg','P4-avg','F8-avg','T4-avg','T6-avg','O2-avg']#19
 
+        #change
+        mono_channels = ['Fp1','F3','FC1','C3','CP1','P3','F7','FC5','T7','CP5','P7','O1','Fz','Cz','Pz','Fp2','F4','FC2','C4','CP2','P4','F8','FC6','T8','CP6','P8','O2','T1','T2'] #29
+        bipolar_channels = ['Fp1-F7', 'F7-T7', 'T7-P7', 'P7-O1', 'Fp2-F8', 'F8-T8', 'T8-P8', 'P8-O2', 'Fp1-F3', 'F3-FC1', 'FC1-C3', 'C3-CP1', 'CP1-P3', 'P3-O1', 'Fp2-F4', 'F4-FC2', 'FC2-C4', 'C4-CP2', 'CP2-P4', 'P4-O2', 'F7-FC5', 'FC5-C3', 'C3-CP5', 'CP5-P7', 'F8-FC6', 'FC6-C4', 'C4-CP6', 'CP6-P8', 'Fz-Cz', 'Cz-Pz'] #30
+        channel_average = ['Fp1-avg','F3-avg','FC1-avg','C3-avg','CP1-avg','P3-avg','F7-avg','FC5-avg','T7-avg','CP5-avg','P7-avg','O1-avg','Fz-avg','Cz-avg','Pz-avg','Fp2-avg','F4-avg','FC2-avg','C4-avg','CP2-avg','P4-avg','F8-avg','FC6-avg','T8-avg','CP6-avg','P8-avg','O2-avg','T1-avg','T2-avg'] #29
+
+
+        
         self.bipolar_ids = np.array([[mono_channels.index(bc.split('-')[0]), mono_channels.index(bc.split('-')[1])] for bc in bipolar_channels])
 
         self.average_ids = [mono_channels.index(ch.split('-')[0]) for ch in channel_average]

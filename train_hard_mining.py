@@ -84,7 +84,12 @@ val_dataloader = DataLoader(Bonobo_val, batch_size=config.BATCH_SIZE,shuffle=Fal
 for i in range(1):
     # build model
     model = FineTuning(lr=config.LR,
-                        n_channels=37,
+                        
+                        # n_channels=37,
+
+                        #change
+                        n_channels=59,
+
                         Focal_loss = False # False
                       )
 

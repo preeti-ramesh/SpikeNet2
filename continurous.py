@@ -36,7 +36,10 @@ con_combine_montage = con_ECG_combine_montage()
 # load pretrained model
 model = ResNet.load_from_checkpoint('your_path/Models/spikenet2/hardmine.ckpt',
                                         lr=config.LR,
-                                        n_channels=37,
+                                        # n_channels=37,
+
+                                        #change
+                                        n_channels=59,
                                        )
                                         #map_location=torch.device('cpu') add this if running on CPU machine
 # init trainer
